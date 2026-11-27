@@ -32,6 +32,13 @@
 			membershipExceptions = (
 				Info.plist,
 				ProfileAppTests/AppRouterTests.swift,
+				ProfileAppTests/Auth/ControlledAuthService.swift,
+				ProfileAppTests/Auth/LoginModelTests.swift,
+				ProfileAppTests/Auth/LoginUseCaseTests.swift,
+				ProfileAppTests/Auth/LogoutUseCaseTests.swift,
+				ProfileAppTests/Auth/MockAuthService.swift,
+				ProfileAppTests/Auth/SessionManagerTests.swift,
+				ProfileAppTests/Auth/SpyAuthService.swift,
 				ProfileAppTests/DeeplinkTests.swift,
 				ProfileAppTests/DefaultProfileRepositoryTests.swift,
 				ProfileAppTests/DownloadModelTests.swift,
@@ -50,6 +57,13 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				ProfileAppTests/AppRouterTests.swift,
+				ProfileAppTests/Auth/ControlledAuthService.swift,
+				ProfileAppTests/Auth/LoginModelTests.swift,
+				ProfileAppTests/Auth/LoginUseCaseTests.swift,
+				ProfileAppTests/Auth/LogoutUseCaseTests.swift,
+				ProfileAppTests/Auth/MockAuthService.swift,
+				ProfileAppTests/Auth/SessionManagerTests.swift,
+				ProfileAppTests/Auth/SpyAuthService.swift,
 				ProfileAppTests/DeeplinkTests.swift,
 				ProfileAppTests/DefaultProfileRepositoryTests.swift,
 				ProfileAppTests/DownloadModelTests.swift,

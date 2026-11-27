@@ -13,6 +13,7 @@ struct ProfileAppApp: App {
     
     @State private var router = AppRouter()
     //owns the AppRouter and intialize
+    @State private var session = SessionManager()
     
     private let dependencies = AppDependencies.live
     //create AppDependencies to production
@@ -24,7 +25,9 @@ struct ProfileAppApp: App {
             )
                 .environment(router)
             //Injects router into environment
-            //Passes dependencies to ContentView 
+                .environment(session)
+           //Injects session into environment
+            //Passes dependencies to ContentView
         }
     }
 }

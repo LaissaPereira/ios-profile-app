@@ -15,40 +15,46 @@ struct ContentView: View {
     @Environment(AppRouter.self)
     private var router
     //It receives it from the application environment
-
+    @Environment(SessionManager.self)
+    private var session
 
     var body: some View {
         
         @Bindable var router = router
         
-        NavigationStack(path: $router.path) {
-            List {
-                Button("Open Profile") {
-                    router.navigate(to: .profile(userID: "user-123"))
-                }
-
-                Button("Open Downloads") {
-                    router.navigate(to: .downloads)
-                }
+        switch session.state {
+        case .loggedOut:
+            LoginView(
+                loginUseCase: dependencies.loginUseCase
+            )
+        
+        case .loggedIn(let userID):
+            NavigationStack(path: $router.path) {
+                HomeView(userID: userID, dependencies: dependencies)
             }
-            .navigationTitle("ProfileApp")
-            .navigationDestination(for: AppRoute.self) { route in
+            .navigationDestination(for: AppRoute.self) {
+                route in
+                
                 switch route {
                 case .profile(let userID):
-                    ProfileView(userID: userID, repository: dependencies.profileRepository)
+                    ProfileView(userID: userID,
+                                repository: dependencies.profileRepository)
 
                 case .downloads:
                     DownloadView()
                 }
             }
+            .onOpenURL { url in
+                router.handle(url)
+            }
         }
-        .onOpenURL { url in
-            router.handle(url)
-        }
+        
     }
 }
 #Preview {
     ContentView(dependencies: .preview)
     // rendering mock of depencencies for development
         .environment(AppRouter())
+        .environment(SessionManager())
+    
 }

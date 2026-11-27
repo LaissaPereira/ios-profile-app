@@ -9,7 +9,8 @@ import Foundation
 //AppDependencies where the real pieces we use when the app runs
 struct AppDependencies {
     let profileRepository : any ProfileRepository
-       
+    let logoutUseCase : LogoutUseCase
+    let loginUseCase : LoginUseCase
 }
 
 extension AppDependencies {
@@ -36,23 +37,35 @@ extension AppDependencies {
             cacheLifetime: 300,
             requestCoordinator: requestCoordinator
         )
-        return AppDependencies(profileRepository: repository)
+        let logoutUseCase = LogoutUseCase(
+            profileRepository: repository
+        )
+        
+        let authService = DemoAuthService()
+        
+        let loginUseCase = LoginUseCase(authService: authService)
+        
+        return AppDependencies(profileRepository: repository, logoutUseCase: logoutUseCase, loginUseCase: loginUseCase)
+    }()
+}
+
+extension AppDependencies {
+    static let preview: AppDependencies = {
+        let previewProfile = Profile(
+            name: "Laissa",
+            city: "Berlin",
+            skills: ["Swift", "SwiftUI"],
+            followers: 381
+        )
+        
+        let repository = MockProfileRepository(result: .success(previewProfile))
+        
+        let logoutUseCase = LogoutUseCase(profileRepository: repository)
+        
+        let loginUseCase = LoginUseCase(authService: DemoAuthService())
+        
+        return AppDependencies(profileRepository:  repository, logoutUseCase: logoutUseCase, loginUseCase: loginUseCase)
     }()
 }
 
 
-
-extension AppDependencies {
-    static let preview = AppDependencies(
-        profileRepository: MockProfileRepository(
-            result: .success(Profile(
-                name: "Laissa",
-                city: "Berlin",
-                skills: ["Swift", "SwiftUI"],
-                followers: 381
-            )
-                             
-            )
-        )
-    )
-}

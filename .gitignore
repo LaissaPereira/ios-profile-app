@@ -15,4 +15,11 @@ xcuserdata/
 
 # Secrets
 .env
+.env.*
+*.xcconfig
+*.p12
+*.pem
+*.key
+*.mobileprovision
+GoogleService-Info.plist
 
